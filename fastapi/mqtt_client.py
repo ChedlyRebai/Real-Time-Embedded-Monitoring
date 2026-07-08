@@ -2,6 +2,7 @@ import paho.mqtt.client as mqtt
 import json
 from database import write_api, BUCKET
 from influxdb_client import Point
+from simple_buffer import buffer
 
 # MQTT settings
 MQTT_BROKER = "localhost"
@@ -12,7 +13,7 @@ def on_connect(client, userdata, flags, rc):
     print(f"Connected to MQTT broker with result code {rc}")
     client.subscribe(MQTT_TOPIC)
 
-def on_message(client, userdata, msg):
+def on_messag(client, userdata, msg):
     try:
         # Parse the JSON message
         payload_str = msg.payload.decode()
@@ -69,6 +70,22 @@ def on_message(client, userdata, msg):
         import traceback
         traceback.print_exc()
 
+def on_message(client, userdata, msg):
+    try:
+        # Parse message from Rust agent
+        payload = json.loads(msg.payload.decode())
+        device_id = payload.get("device_id")
+        cpu = payload.get("cpu")
+        ram = payload.get("ram")
+        
+        # ✅ INSTEAD OF WRITING TO INFLUXDB...
+        # ...we add to buffer
+        buffer.add(device_id, cpu, ram)
+        
+        print(f"📥 Received: {device_id} - CPU: {cpu}%, RAM: {ram}%")
+        
+    except Exception as e:
+        print(f"❌ Error: {e}")
 # Create MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect

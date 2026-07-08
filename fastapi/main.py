@@ -46,7 +46,7 @@ class Metrics(BaseModel):
 
 @app.get("/")
 def home():
-    return {"status": "FastAPI running 🚀"}
+    return {"status": "fastapi run"}
 
 @app.post("/metrics")
 def save_metrics(data: Metrics):
@@ -58,10 +58,10 @@ def save_metrics(data: Metrics):
             .field("ram", data.ram)
         )
         write_api.write(bucket=BUCKET, record=point)
-        logger.info(f"✅ Saved metrics for {data.device_id}")
+        logger.info(f" Saved metrics for {data.device_id}")
         return {"status": "saved"}
     except Exception as e:
-        logger.error(f"❌ Error saving metrics: {e}")
+        logger.error(f" Error saving metrics: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/metrics/latest")
@@ -93,10 +93,10 @@ def get_latest_metrics():
                 if record.get_field() == "ram":
                     result["ram"] = record.get_value()
         
-        logger.info(f"✅ Retrieved latest metrics: {result}")
+        logger.info(f" Retrieved latest metrics: {result}")
         return result
     except Exception as e:
-        logger.error(f"❌ Error getting latest metrics: {e}")
+        logger.error(f" Error getting latest metrics: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/metrics/history")
@@ -138,7 +138,7 @@ def get_metrics_history(device: Optional[str] = None, hours: int = 1):
             "data": results
         }
     except Exception as e:
-        logger.error(f"❌ Error getting history: {e}")
+        logger.error(f" Error getting history: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
@@ -195,10 +195,10 @@ def get_devices():
                     if device and device not in devices:
                         devices.append(str(device))
         
-        logger.info(f"✅ Found devices: {devices}")
+        logger.info(f" Found devices: {devices}")
         return {"devices": devices}
         
     except Exception as e:
-        logger.error(f"❌ Error getting devices: {e}")
+        logger.error(f" Error getting devices: {e}")
         # Return empty list instead of error
         return {"devices": []}

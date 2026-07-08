@@ -36,14 +36,9 @@ fn main() {
         };
 
         let json = serde_json::to_string(&metrics).unwrap();
-        println!("📤 Sending: {}", json);  // Debug output
+        println!("sending: {}", json);  // Debug output
 
-        client
-            .publish(
-                "devices/linux-vm-01/metrics",
-                QoS::AtLeastOnce,
-                false,
-                json,
+        client.publish("devices/linux-vm-01/metrics",QoS::AtLeastOnce,false,json,
             )
             .unwrap();
 

@@ -96,7 +96,7 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>📊 System Metrics Dashboard</h1>
+        <h1> System Metrics Dashboard</h1>
         <p>Real-time monitoring for IoT devices</p>
       </header>
 
@@ -136,7 +136,7 @@ function App() {
           </div>
 
           <button onClick={() => fetchHistory(selectedDevice, timeRange)} className="btn-refresh">
-            🔄 Refresh
+             Refresh
           </button>
         </div>
 
